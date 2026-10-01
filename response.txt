@@ -1,0 +1,1 @@
+{'correctness': 0, 'relevance': 2, 'clarity': 2, 'completeness': 0, 'overall_score': 0.45, 'reason': 'The response contains severe factual inaccuracies; it claims the Great Wall was built in the 20th century in Japan as a railway, which is completely false. It also incorrectly states that it is visible from the moon with the naked eye.'}
