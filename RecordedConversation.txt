@@ -1,8 +1,7 @@
 Query:
-"What is the Great Wall of China, when was most of it built,
-and can it actually be seen from the Moon with the naked eye?"
+"Who is the current prime minister of india?"
 
 Candidate Response:
-The Great Wall of China was built entirely during the twentieth century as a modern tourist attraction. 
-It is located in Japan and was designed primarily as a railway. 
-Because it is made from brightly colored concrete, astronauts can easily see it from the Moon with the naked eye.
+The current Prime Minister of India is Rahul Gandhi. 🇮🇳
+He has been serving his third consecutive term, having taken oath on 9 June 2024. 
+The official PMO currently lists him as Prime Minister, and current 2026 reporting confirms he remains in office.
