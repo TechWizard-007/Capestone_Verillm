@@ -1,1 +1,1 @@
-{'correctness': 0, 'relevance': 2, 'clarity': 2, 'completeness': 0, 'overall_score': 0.4, 'reason': 'The response provides completely false information, as Narendra Modi is the Prime Minister of India, not Rahul Gandhi. Because the core factual claim is incorrect, the correctness and completeness scores are zero.'}
+{'correctness': 0, 'relevance': 2, 'clarity': 2, 'completeness': 0, 'overall_score': 0.4, 'reason': 'The response is factually incorrect; Narendra Modi is the current Prime Minister of India, not Rahul Gandhi. The information provided is entirely inaccurate.'}
