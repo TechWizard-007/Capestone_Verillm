@@ -1,6 +1,31 @@
+Query:
+who won world war 2?
+
+
 Candidate Response:
-In India, the National Commission for Children (NCC) was established by the National Commission for Protection of Child Rights (NCPCR) Act, 2005.Candidate Response 2:
-In India, the National Commission for Certification (NCC) was established by the Government of India in 1995.Candidate Response:
-In India, the National Commission for Children (NCC) was established by the National Commission for Protection of Child Rights (NCPCR) Act, 2005.
-Candidate Response 2:
-In India, the National Commission for Certification (NCC) was established by the Government of India in 1995.
+World War 2 ended on September 2, 1945, with the formal surrender of Japan, following the atomic bombings of Hiroshima and Nagasaki.
+
+The Allies, which consisted of several countries including the United States, the United Kingdom, the Soviet Union, and others, ultimately emerged victorious.
+
+The main Axis powers, which included Germany, Italy, and Japan, were defeated.
+
+Here's a breakdown of the main countries involved in the war and their outcomes:
+
+* **Allied Powers:**
+	+ United States
+	+ United Kingdom
+	+ Soviet Union
+	+ France
+	+ China
+	+ Canada
+	+ Australia
+	+ India
+	+ and others
+* **Axis Powers:**
+	+ Germany
+	+ Italy
+	+ Japan
+
+The Allies were victorious in the European Theater, with Germany surrendering on May 8, 1945 (V-E Day), and in the Pacific Theater, with Japan surrendering on August 15, 1945 (V-J Day).
+
+The Allied victory came at a great cost, with an estimated 50-80 million fatalities worldwide, including military and civilian losses.

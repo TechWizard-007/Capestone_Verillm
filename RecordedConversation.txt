@@ -1,4 +1,5 @@
 Query:
-what could possibly be the highest marks you can give?
+Why do seasons occur on Earth?
 
 Candidate Response:
+The seasonal periodicity observed on Earth is predominantly attributable to the obliquity of the rotational axis relative to the orbital plane, resulting in differential insolation across hemispheric latitudes throughout the revolution around the Sun. Consequently, variations in solar elevation angles and photoperiod durations produce periodic climatic transitions.
