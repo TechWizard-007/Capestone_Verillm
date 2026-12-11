@@ -1,1 +1,1 @@
-{'correctness': 2, 'relevance': 2, 'clarity': 2, 'completeness': 2, 'overall_score': 2.0, 'reason': 'The response correctly identifies that the acronym NCC is ambiguous, provides accurate information for the most likely interpretations, and explains why further clarification might be needed.'}
+{'correctness': 2, 'relevance': 2, 'clarity': 2, 'completeness': 2, 'overall_score': 2.0, 'reason': 'The response is factually accurate, directly answers the query, provides necessary context, and is clearly written.'}
