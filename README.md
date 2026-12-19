@@ -142,7 +142,7 @@ capestone-verillm/
 ### 1. Install Dependencies
 
 ```bash
-git clone <YOUR_REPO_URL>
+git clone https://github.com/TechWizard-007/Capestone_Verillm.git
 cd capestone-verillm
 uv sync
 ```
