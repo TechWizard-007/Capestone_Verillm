@@ -1,0 +1,11 @@
+median generation latency from CSV.
+Model	Median latency
+SmolLM2 135M ->	0.66s
+SmolLM2 360M ->	1.20s
+TinyLlama ->	1.31s
+Gemini 3.1 Flash Lite ->	1.58s
+Mistral 7B ->	5.56s
+Llama 3 ->	6.34s
+Llama 3.1 ->	7.26s
+Gemma 3 4B ->	8.42s
+Gemini 3.5 Flash Lite ->	4.22s

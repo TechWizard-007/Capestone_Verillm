@@ -1,0 +1,43 @@
+
+##### 22_12_2026
+Assertion:
+interpretation is directionally right, but there's a subtle distinction:
+- Number of agents: Accuracy increases from 1 through 7 agents. The improvement becomes progressively smaller around 5–7 agents. That's diminishing returns, not a perfectly flat line.
+- Number of debate rounds: The improvement becomes very small between rounds 3 and 4.
+
+
+This gives us two separate experimental questions:
+1. How many models should participate in a jury?
+2. How many rounds of debate should the jury conduct?
+
+answer we want now:
+Can a heterogeneous jury of 4–5 different models achieve comparable or better evaluation quality than a much larger jury?
+
+
+
+How do different available LLMs perform individually, and how consistent are their responses when given the same task multiple times?
+
+
+### Experimentation Pathway
+1. Experiment 01: Individual Capability Benchmark
+   
+   Establish individual model behaviour across task categories.
+   Starting here
+2. Experiment 02: Model Consistency & Self-Variation
+   
+   Investigate response variation across repeated generations.
+3. Experiment 03: Multi-Model Debate
+   
+   Compare independent answers, majority voting, reflection and debate.
+4. Experiment 04: Rubric Design Laboratory
+   
+   Develop different evaluation rubrics inspired by academic assessment, peer review, scientific verification and expert jury systems.
+5. Experiment 05: Evaluator Reliability
+   
+   Test scoring consistency, position bias, evaluator disagreement and rubric sensitivity.
+6. Experiment 06: Multimodal Experiments
+   
+   Introduce image, video and eventually audio understanding.
+7. Experiment 07: Jury + Final Judge
+   
+   Combine the experimentally validated components.
