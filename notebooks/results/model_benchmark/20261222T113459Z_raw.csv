@@ -1,0 +1,127 @@
+run_id,prompt_id,category,model_alias,run_index,prompt,response,latency_seconds,status,error,timestamp_utc,usage_metadata
+20261222T113459Z,GK_001,general_knowledge,llama3,1,What is the difference between a compiler and an interpreter? Explain in 4-6 sentences.,"A compiler is a program that translates source code into machine code that can be executed directly by the computer. This process occurs before the code is run, and the resulting machine code is stored in an executable file. In contrast, an interpreter is a program that directly executes source code line by line, without translating it into machine code first. Interpreters are often used for scripting languages, such as Python or JavaScript, where the code is executed immediately as it is written. This means that interpreters do not require a separate compilation step, and the code can be modified and re-run quickly.",7.018,success,,2026-12-22T11:35:59.447774+00:00,"{""input_tokens"": 29, ""output_tokens"": 119, ""total_tokens"": 148}"
+20261222T113459Z,GK_001,general_knowledge,llama3,2,What is the difference between a compiler and an interpreter? Explain in 4-6 sentences.,"A compiler is a program that translates source code written in a high-level programming language into machine code that can be executed directly by a computer. This process occurs before the code is run, and the resulting machine code is stored in an executable file. In contrast, an interpreter is a program that directly executes source code line by line, without compiling it into machine code first. Interpreters are often used for scripting languages, such as Python or JavaScript, where the code is executed immediately as it is written.",2.052,success,,2026-12-22T11:36:07.466605+00:00,"{""input_tokens"": 29, ""output_tokens"": 102, ""total_tokens"": 131}"
+20261222T113459Z,GK_001,general_knowledge,llama3,3,What is the difference between a compiler and an interpreter? Explain in 4-6 sentences.,"A compiler is a program that translates source code into machine code that can be executed directly by the computer. This process occurs before the code is run, and the resulting machine code is stored in an executable file. In contrast, an interpreter is a program that directly executes source code line by line, without translating it into machine code first. Interpreters are typically used for languages like Python, JavaScript, and Ruby, where the code is executed immediately, whereas compilers are often used for languages like C, C++, and Java, where the code is compiled into machine code beforehand.",2.298,success,,2026-12-22T11:36:10.518853+00:00,"{""input_tokens"": 29, ""output_tokens"": 116, ""total_tokens"": 145}"
+20261222T113459Z,GK_001,general_knowledge,llama3_1,1,What is the difference between a compiler and an interpreter? Explain in 4-6 sentences.,"A compiler is a program that translates source code into machine code, which can then be executed directly by the computer's processor. This translation process occurs before the code is run, and the resulting machine code is stored in a file or executable. An interpreter, on the other hand, translates source code into machine code line by line, executing each line immediately. This means that an interpreter does not produce a standalone executable file, but rather executes the code directly. Overall, compilers are generally faster and more efficient, but interpreters are often more flexible and easier to use.",6.717,success,,2026-12-22T11:36:13.817369+00:00,"{""input_tokens"": 29, ""output_tokens"": 114, ""total_tokens"": 143}"
+20261222T113459Z,GK_001,general_knowledge,llama3_1,2,What is the difference between a compiler and an interpreter? Explain in 4-6 sentences.,"A compiler is a program that translates source code into machine code, which can then be executed directly by the computer's processor. This process occurs in one step, where the compiler reads the source code, analyzes it, and generates machine code that can be run independently. An interpreter, on the other hand, translates source code into machine code line by line, executing each line as it is translated. This process occurs in real-time, where the interpreter reads the source code, analyzes it, and executes it immediately. As a result, interpreters are typically slower than compilers, but they offer the advantage of allowing for immediate feedback and debugging.",2.687,success,,2026-12-22T11:36:21.534694+00:00,"{""input_tokens"": 29, ""output_tokens"": 128, ""total_tokens"": 157}"
+20261222T113459Z,GK_001,general_knowledge,llama3_1,3,What is the difference between a compiler and an interpreter? Explain in 4-6 sentences.,"A compiler is a program that translates source code into machine code, which can then be executed directly by the computer's processor. This translation process occurs before the code is run, and the resulting machine code can be stored and executed multiple times without recompilation. An interpreter, on the other hand, translates source code into machine code line by line, executing each line immediately after translation. This means that an interpreter does not produce a standalone executable file, but rather executes the code directly from the source code. As a result, interpreters are often used for scripting languages, where code is typically run once and then discarded.",2.624,success,,2026-12-22T11:36:25.222801+00:00,"{""input_tokens"": 29, ""output_tokens"": 125, ""total_tokens"": 154}"
+20261222T113459Z,GK_001,general_knowledge,gemma3,1,What is the difference between a compiler and an interpreter? Explain in 4-6 sentences.,,0.006,error,"ResponseError(""model 'gemma3:latest' not found"")",2026-12-22T11:36:28.847311+00:00,null
+20261222T113459Z,GK_001,general_knowledge,gemma3,2,What is the difference between a compiler and an interpreter? Explain in 4-6 sentences.,,0.006,error,"ResponseError(""model 'gemma3:latest' not found"")",2026-12-22T11:36:29.853553+00:00,null
+20261222T113459Z,GK_001,general_knowledge,gemma3,3,What is the difference between a compiler and an interpreter? Explain in 4-6 sentences.,,0.006,error,"ResponseError(""model 'gemma3:latest' not found"")",2026-12-22T11:36:30.859691+00:00,null
+20261222T113459Z,GK_001,general_knowledge,gemini_3_5_flash_lite,1,What is the difference between a compiler and an interpreter? Explain in 4-6 sentences.,"[{'type': 'text', 'text': 'A compiler translates the entire source code into a standalone machine-code executable before the program is run, which typically results in faster execution speeds. In contrast, an interpreter translates and executes the source code line-by-line or instruction-by-instruction during runtime. Because compilers perform the translation upfront, they are generally more efficient for production environments, while interpreters are often easier to debug and more flexible for development. A key difference is that compiled programs are ready to run independently, whereas interpreted programs require the interpreter to be present on the system to function. Ultimately, the choice between them involves a trade-off between the speed of the final application and the convenience of the development process.', 'extras': {'signature': 'ErcBCrQBAVjVB3sfdkiv3kruysrz/lw5sd+BjTibmrT4qAGREWDAYzTtoVqHmwzdcHmln6Ld9SsAn1lW0xxJkyjNiU+VE1Un6lfwL6ZpYzDgsqjBupz720y0ab3H1YQH/3T44iwhoB/z9PJTlu6lee71W/rNlL6+n4LsWhWEpJdF+A7CA+UEqWsP7hxlMketPr4FQGPgDy6FkiTjzCjJioABY4Zws3+2qVsflo3zCPIHaAZMRNSN33j5'}}]",1.193,success,,2026-12-22T11:36:31.865973+00:00,"{""input_tokens"": 20, ""output_tokens"": 136, ""total_tokens"": 156, ""input_token_details"": {""cache_read"": 0}}"
+20261222T113459Z,GK_001,general_knowledge,gemini_3_5_flash_lite,2,What is the difference between a compiler and an interpreter? Explain in 4-6 sentences.,"[{'type': 'text', 'text': 'A compiler translates the entire source code into a standalone machine-code executable before the program is run, which typically results in faster execution speeds. In contrast, an interpreter translates and executes the source code line-by-line or instruction-by-instruction during runtime. Because compilers perform the translation upfront, they are generally more efficient for production environments, while interpreters offer greater flexibility and easier debugging during the development process. Furthermore, compiled programs are platform-dependent, whereas interpreted programs can often run on any system that has the appropriate interpreter installed. Ultimately, the choice between the two depends on whether the priority is execution speed or development convenience.', 'extras': {'signature': 'ErcBCrQBAVjVB3tUbPE+gWfuZSZveV/f7nc2K/5WZKfnaRdoK3tU9dy+ZeHwCjS1DOU/i2A6eH5R7twsWHAlfwkjTN6gHiwWsfF/oYepehVDmRodNF1jUMj55tIyIopP7pb3VNAzKF3PiNtnvmknau3bUas6dIrITKTttgYRiKnz3IbN1fwt3QTzw1Tzknfcqomi/rCVxOy4iVDR+OpH8sqZpg1QfNgxrjsXP4TTlffog/INwDhCBb03'}}]",7.298,success,,2026-12-22T11:36:34.058763+00:00,"{""input_tokens"": 20, ""output_tokens"": 126, ""total_tokens"": 146, ""input_token_details"": {""cache_read"": 0}}"
+20261222T113459Z,GK_001,general_knowledge,gemini_3_5_flash_lite,3,What is the difference between a compiler and an interpreter? Explain in 4-6 sentences.,"[{'type': 'text', 'text': 'A compiler translates the entire source code into a standalone machine-code executable before the program is run, which typically results in faster execution speeds. In contrast, an interpreter translates and executes the source code line-by-line or instruction-by-instruction during runtime. Because compilers perform the translation upfront, they are generally more efficient for production environments, while interpreters offer greater flexibility and easier debugging during the development process. Furthermore, compiled programs are platform-dependent, whereas interpreted programs can often run on any system that has the appropriate interpreter installed. Ultimately, the choice between them depends on whether the priority is raw performance or ease of development and portability.', 'extras': {'signature': 'ErcBCrQBAVjVB3unvzBrDHwJR3uBk9Pc5UtG79jMeysGaWK7UEeCmWPDFt8UpTQj1Zp51+j9xne4+vwqPOWyLXZZlmMyOnUyPzzHCaoZMM5KGB9MQC0tLi98CwVxHdDDorxl1wbSwb2TqSDaQsFU2garbSYeMMim0t4dn3fG5jfZChpu5NXe455k2weaKYIaSB2hC2FUdWeT+Fn2AwuyW17YkopQ2voJ2J9h34eyvXbeAR9aZfk5ygL4'}}]",21.401,success,,2026-12-22T11:36:42.357555+00:00,"{""input_tokens"": 20, ""output_tokens"": 128, ""total_tokens"": 148, ""input_token_details"": {""cache_read"": 0}}"
+20261222T113459Z,MATH_001,mathematical_reasoning,llama3,1,"A shop offers a 20% discount on an item priced at 1500 rupees. After the discount, an additional 10% tax is applied to the discounted price. Calculate the final price and show the steps.","Let's break it down step by step:
+
+1. Original price: 1500 rupees
+2. Discount: 20% of 1500 = 20% x 1500 = 0.20 x 1500 = 300 rupees
+3. Discounted price: 1500 - 300 = 1200 rupees
+4. Additional tax: 10% of the discounted price = 10% x 1200 = 0.10 x 1200 = 120 rupees
+5. Final price: Discounted price + tax = 1200 + 120 = 1320 rupees
+
+So, the final price after the discount and tax is 1320 rupees.",7.608,success,,2026-12-22T11:37:04.759159+00:00,"{""input_tokens"": 55, ""output_tokens"": 150, ""total_tokens"": 205}"
+20261222T113459Z,MATH_001,mathematical_reasoning,llama3,2,"A shop offers a 20% discount on an item priced at 1500 rupees. After the discount, an additional 10% tax is applied to the discounted price. Calculate the final price and show the steps.","Let's break it down step by step:
+
+1. Original price: 1500 rupees
+2. Discount: 20% of 1500 = 0.20 x 1500 = 300 rupees
+3. Discounted price: 1500 - 300 = 1200 rupees
+4. Additional tax: 10% of 1200 = 0.10 x 1200 = 120 rupees
+5. Final price: 1200 + 120 = 1320 rupees
+
+So, the final price after the discount and tax is 1320 rupees.",2.541,success,,2026-12-22T11:37:13.368377+00:00,"{""input_tokens"": 55, ""output_tokens"": 128, ""total_tokens"": 183}"
+20261222T113459Z,MATH_001,mathematical_reasoning,llama3,3,"A shop offers a 20% discount on an item priced at 1500 rupees. After the discount, an additional 10% tax is applied to the discounted price. Calculate the final price and show the steps.","Let's break it down step by step:
+
+1. Original price: 1500 rupees
+2. Discount: 20% of 1500 = 0.20 x 1500 = 300 rupees
+3. Discounted price: 1500 - 300 = 1200 rupees
+4. Additional tax: 10% of the discounted price = 0.10 x 1200 = 120 rupees
+5. Final price: Discounted price + tax = 1200 + 120 = 1320 rupees
+
+So, the final price after the discount and tax is 1320 rupees.",2.655,success,,2026-12-22T11:37:16.909379+00:00,"{""input_tokens"": 55, ""output_tokens"": 134, ""total_tokens"": 189}"
+20261222T113459Z,MATH_001,mathematical_reasoning,llama3_1,1,"A shop offers a 20% discount on an item priced at 1500 rupees. After the discount, an additional 10% tax is applied to the discounted price. Calculate the final price and show the steps.","**Step 1: Calculate the discount amount**
+
+Original price = 1500 rupees
+Discount percentage = 20%
+Discount amount = 20% of 1500 = 0.20 x 1500 = 300 rupees
+
+**Step 2: Calculate the discounted price**
+
+Discounted price = Original price - Discount amount
+= 1500 - 300
+= 1200 rupees
+
+**Step 3: Calculate the tax amount**
+
+Tax percentage = 10%
+Tax amount = 10% of 1200 = 0.10 x 1200 = 120 rupees
+
+**Step 4: Calculate the final price**
+
+Final price = Discounted price + Tax amount
+= 1200 + 120
+= 1320 rupees
+
+Therefore, the final price of the item after the discount and tax is 1320 rupees.",8.104,success,,2026-12-22T11:37:20.564899+00:00,"{""input_tokens"": 55, ""output_tokens"": 182, ""total_tokens"": 237}"
+20261222T113459Z,MATH_001,mathematical_reasoning,llama3_1,2,"A shop offers a 20% discount on an item priced at 1500 rupees. After the discount, an additional 10% tax is applied to the discounted price. Calculate the final price and show the steps.","**Step 1: Calculate the discount amount**
+
+Original price = 1500 rupees
+Discount percentage = 20%
+Discount amount = (20/100) × 1500 = 300 rupees
+
+**Step 2: Calculate the discounted price**
+
+Discounted price = Original price - Discount amount
+= 1500 - 300
+= 1200 rupees
+
+**Step 3: Calculate the tax amount**
+
+Tax percentage = 10%
+Tax amount = (10/100) × 1200 = 120 rupees
+
+**Step 4: Calculate the final price**
+
+Final price = Discounted price + Tax amount
+= 1200 + 120
+= 1320 rupees
+
+Therefore, the final price of the item after the discount and tax is 1320 rupees.",3.522,success,,2026-12-22T11:37:29.669768+00:00,"{""input_tokens"": 55, ""output_tokens"": 168, ""total_tokens"": 223}"
+20261222T113459Z,MATH_001,mathematical_reasoning,llama3_1,3,"A shop offers a 20% discount on an item priced at 1500 rupees. After the discount, an additional 10% tax is applied to the discounted price. Calculate the final price and show the steps.","**Step 1: Calculate the discount amount**
+
+The original price of the item is 1500 rupees. A 20% discount is applied to this price.
+
+Discount amount = 20% of 1500
+= 0.20 x 1500
+= 300 rupees
+
+**Step 2: Calculate the price after the discount**
+
+The price after the discount is the original price minus the discount amount.
+
+Price after discount = Original price - Discount amount
+= 1500 - 300
+= 1200 rupees
+
+**Step 3: Calculate the tax amount**
+
+An additional 10% tax is applied to the discounted price.
+
+Tax amount = 10% of 1200
+= 0.10 x 1200
+= 120 rupees
+
+**Step 4: Calculate the final price**
+
+The final price is the price after the discount plus the tax amount.
+
+Final price = Price after discount + Tax amount
+= 1200 + 120
+= 1320 rupees
+
+Therefore, the final price of the item is 1320 rupees.",4.756,success,,2026-12-22T11:37:34.191787+00:00,"{""input_tokens"": 55, ""output_tokens"": 227, ""total_tokens"": 282}"
+20261222T113459Z,MATH_001,mathematical_reasoning,gemma3,1,"A shop offers a 20% discount on an item priced at 1500 rupees. After the discount, an additional 10% tax is applied to the discounted price. Calculate the final price and show the steps.",,0.006,error,"ResponseError(""model 'gemma3:latest' not found"")",2026-12-22T11:37:39.948451+00:00,null
+20261222T113459Z,MATH_001,mathematical_reasoning,gemma3,2,"A shop offers a 20% discount on an item priced at 1500 rupees. After the discount, an additional 10% tax is applied to the discounted price. Calculate the final price and show the steps.",,0.005,error,"ResponseError(""model 'gemma3:latest' not found"")",2026-12-22T11:37:40.955332+00:00,null
+20261222T113459Z,MATH_001,mathematical_reasoning,gemma3,3,"A shop offers a 20% discount on an item priced at 1500 rupees. After the discount, an additional 10% tax is applied to the discounted price. Calculate the final price and show the steps.",,0.006,error,"ResponseError(""model 'gemma3:latest' not found"")",2026-12-22T11:37:41.961305+00:00,null
+20261222T113459Z,MATH_001,mathematical_reasoning,gemini_3_5_flash_lite,1,"A shop offers a 20% discount on an item priced at 1500 rupees. After the discount, an additional 10% tax is applied to the discounted price. Calculate the final price and show the steps.","[{'type': 'text', 'text': 'To calculate the final price, we follow these two steps:\n\n### Step 1: Calculate the price after the 20% discount\n*   **Original Price:** 1500 rupees\n*   **Discount Amount:** 20% of 1500 = $0.20 \\times 1500 = 300$ rupees\n*   **Discounted Price:** $1500 - 300 = 1200$ rupees\n\n### Step 2: Calculate the price after the 10% tax\n*   **Taxable Amount:** 1200 rupees\n*   **Tax Amount:** 10% of 1200 = $0.10 \\times 1200 = 120$ rupees\n*   **Final Price:** $1200 + 120 = 1320$ rupees\n\n**Final Price:** The final price of the item is **1320 rupees**.', 'extras': {'signature': 'ErcBCrQBAVjVB3vD4tnIvupeL9rmgyVndIwnen6DRaPH5SbRt3zmWvNKryU8RND7+mq0dAtJOPAuS74dgbsGAUMqbmNxS/IR0T4Ixuild9uML1Q0ZMftrX5rd0AXxJShJRwMmQJmqd4xHb/vCh+lbuGFpqmoMv9V0SrzUOkeyzRfA+qjMS3a9mxGnThDbiVWev0qF/+ogTlb6eBXcLmw+AZEAhHqY61DtXnV+jwoQ8uqXx5KVS3vH8uM'}}]",3.3,success,,2026-12-22T11:37:42.967616+00:00,"{""input_tokens"": 49, ""output_tokens"": 215, ""total_tokens"": 264, ""input_token_details"": {""cache_read"": 0}}"
+20261222T113459Z,MATH_001,mathematical_reasoning,gemini_3_5_flash_lite,2,"A shop offers a 20% discount on an item priced at 1500 rupees. After the discount, an additional 10% tax is applied to the discounted price. Calculate the final price and show the steps.","[{'type': 'text', 'text': 'To calculate the final price, we will follow these two steps:\n\n### Step 1: Calculate the price after the 20% discount\n*   **Original Price:** 1500 rupees\n*   **Discount Amount:** 20% of 1500\n    *   $1500 \\times 0.20 = 300$ rupees\n*   **Discounted Price:** $1500 - 300 = 1200$ rupees\n\n### Step 2: Calculate the price after the 10% tax\n*   **Tax Amount:** 10% of the discounted price (1200)\n    *   $1200 \\times 0.10 = 120$ rupees\n*   **Final Price:** $1200 + 120 = 1320$ rupees\n\n**Final Price:** The final price of the item is **1320 rupees**.', 'extras': {'signature': 'ErcBCrQBAVjVB3vcOILjMAr42XQ9tzKGe4aH014QCiz/6+bJhFETOu4RVWaxFPAV3tMUjOCXtZrr2a48QmAAEDSU5aoQXoWSORHEDILEMqEVcveE41LnXUeOUrmYtqxTP84C0v7FosMZayiH1Y1Ps7LhCZJqCFZ3NeEqGQ71xK2ZxwZXJLLUg5VjlfljnLXr7+O71hx8+6eLzf/gBrcVuVCFqsFFWOv1ar4IOE/iRImSIkfjPEzm9ZTb'}}]",193.84,success,,2026-12-22T11:37:47.268210+00:00,"{""input_tokens"": 49, ""output_tokens"": 212, ""total_tokens"": 261, ""input_token_details"": {""cache_read"": 0}}"
+20261222T113459Z,MATH_001,mathematical_reasoning,gemini_3_5_flash_lite,3,"A shop offers a 20% discount on an item priced at 1500 rupees. After the discount, an additional 10% tax is applied to the discounted price. Calculate the final price and show the steps.","[{'type': 'text', 'text': 'To calculate the final price, follow these steps:\n\n### Step 1: Calculate the discount amount\nThe discount is 20% of the original price (1500 rupees).\n*   Discount = 20% of 1500\n*   Discount = $0.20 \\times 1500 = 300$ rupees\n\n### Step 2: Calculate the discounted price\nSubtract the discount from the original price.\n*   Discounted Price = $1500 - 300 = 1200$ rupees\n\n### Step 3: Calculate the tax amount\nThe 10% tax is applied to the **discounted price** (1200 rupees).\n*   Tax = 10% of 1200\n*   Tax = $0.10 \\times 1200 = 120$ rupees\n\n### Step 4: Calculate the final price\nAdd the tax to the discounted price.\n*   Final Price = $1200 + 120 = 1320$ rupees\n\n**Final Price: 1320 rupees**', 'extras': {'signature': 'ErUBCrIBAVjVB3sNmnofmMZMWj0P3aB4xRX0L/GIj/Sk3yH/JXXWQpiYV4J46X+4agNHc2e1bin86qrCXXZIwyaiS8OEFudbjCkCszWI/SLg7PCNdx6NEfnh6odusT/WI/wi3dboJP++ik+lUODgCgzx+sMy3SsXTMuAASfgUAkFjctDz4cFlNie4GqnNUcseTXVs95qceVBhn4dOsfkh1sfJLZeBLfVFSz1G1/1wNaKZEPP7RrgWg=='}}]",1.255,success,,2026-12-22T11:41:02.108016+00:00,"{""input_tokens"": 49, ""output_tokens"": 249, ""total_tokens"": 298, ""input_token_details"": {""cache_read"": 0}}"
