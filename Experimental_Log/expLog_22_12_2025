@@ -47,3 +47,47 @@ How do different available LLMs perform individually, and how consistent are the
 ### Initial Multimodal System
 
 ![alt text](image.png)
+
+![alt text](image-1.png)
+
+### LIMITATION Of Above Architecture
+
+**Nine models reviewing all eight other models would mean 72 evaluations per question, per round.**
+
+### POTENTIAL OPTIONS
+
+**Option A: Two cloud models as the jury**
+(Cheapest to implement)
+- All nine models generate answers.
+- Two Gemini models independently review all nine answers.
+- They identify errors, compare reasoning and recommend the strongest answer.
+- Original models can then revise their answers using the feedback.
+Cost: 18 evaluations per question per review round.
+
+Limitation: The jury is dominated by two cloud models. Their shared biases could influence the outcome.
+
+
+**Option B: Distributed peer review**
+
+- All nine models generate answers.
+- Each model reviews only two other models' answers.
+- Each candidate receives two independent critiques.
+- The original model receives those critiques and revises its answer.
+Cost: 18 evaluations per question per round.
+
+Advantage: Every model participates in both generation and evaluation. We also get diverse perspectives without 72 calls.
+
+![alt text](image-2.png)
+
+
+**Option C: Hybrid jury**
+- All nine models generate answers.
+- Two Gemini models review the candidate answers.
+- A selected group of local models also reviews a subset.
+- Feedback is returned to the original models for revision.
+Advantage: Combines cloud-model judgement with local-model perspectives.
+
+Limitation: More complicated to interpret because reviewer composition becomes another experimental variable.
+
+**Shrinking The Graph Nodes to just 4 Debators and one Judge**
+The Shrunk Debate Flow (4 Nodes in LangGraph)Instead of 9 × 4 = 36+ LLM calls, this uses 3 × 3 + 1 = 10 calls total (and 1 of them is in the cloud):   round_1_generate: llama3.1, mistral:7b, and gemma3:4b each answer the query independently.round_2_peer_review: Simple ring topology (1 critique each = 3 calls, or 2 each = 6 if feeling spicy 🙄):llama3.1 critiques mistral:7bmistral:7b critiques gemma3:4bgemma3:4b critiques llama3.1round_3_revise: Each model reads its own Round 1 answer + the critique it received and submits a tightened, revised answer.final_judge: gemini-3.1-flash-lite receives the query, the 3 initial answers, the critiques, and the 3 revised answers. It scores the winner using your Gk_Overall_Score_Tool rubric (or whichever category rubric you pass in!) and outputs the single verified final reply plus a short comparison breakdown.   
