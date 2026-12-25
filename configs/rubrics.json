@@ -1,0 +1,35 @@
+{
+    "General Knowledge": {
+        "weights": {
+            "correctness": 0.50,
+            "relevance": 0.20,
+            "completeness": 0.15,
+            "clarity": 0.15
+        },
+        "rubric_text": "Rubric Name: General Knowledge\nScale: 0 = Does not satisfy | 1 = Partially satisfies | 2 = Fully satisfies\n\n1. Correctness (50%): Factually accurate information, avoids factual errors.\n   0 = Significant factual errors. 1 = Minor inaccuracies. 2 = Factually correct.\n2. Relevance (20%): Directly addresses the user's question without unnecessary info.\n   0 = Off-topic. 1 = Misses part or adds fluff. 2 = Directly addresses the question.\n3. Completeness (15%): Provides important information to adequately answer.\n   0 = Missing major info. 1 = Leaves important gaps. 2 = Adequately complete.\n4. Clarity (15%): Understandable, well-organized, easy to interpret.\n   0 = Hard to understand. 1 = Some clarity issues. 2 = Clear and well-organized."
+    },
+    "Mathematics": {
+        "weights": {
+            "correctness": 0.55,
+            "relevance": 0.10,
+            "completeness": 0.20,
+            "clarity": 0.15
+        },
+        "rubric_text": "Rubric Name: Mathematics\nScale: 0 = Does not satisfy | 1 = Partially satisfies | 2 = Fully satisfies\n\n1. Correctness (55%): Final answer and calculations are mathematically accurate.\n   0 = Wrong answer/major math errors. 1 = Minor arithmetic slip. 2 = Fully correct.\n2. Relevance (10%): Solves the exact problem asked.\n   0 = Wrong problem/method. 1 = Slightly misaligned. 2 = Directly solves the problem.\n3. Completeness (20%): Shows all key derivation steps and formulas used.\n   0 = Just a number or missing major steps. 1 = Skips key steps. 2 = Full valid steps.\n4. Clarity (15%): Mathematical notation and layout are easy to follow.\n   0 = Confusing/messy. 1 = Readable with effort. 2 = Crisp and well-structured."
+    },
+    "Science & Engineering Concepts": {
+        "description": "Evaluates technical accuracy, conceptual clarity, and completeness for physics, computer science, and engineering explanations.",
+        "weights": {
+            "correctness": 0.4,
+            "clarity": 0.3,
+            "completeness": 0.2,
+            "relevance": 0.1
+        },
+        "criteria": {
+            "correctness": "0 = factually wrong or misleading; 1 = mostly right with minor imprecision; 2 = scientifically and technically accurate.",
+            "clarity": "0 = confusing or jargon-heavy without explanation; 1 = understandable with minor gaps; 2 = crisp, well-structured, and easy to follow.",
+            "completeness": "0 = misses the core mechanism or principle; 1 = covers basics but skips key details; 2 = thoroughly explains the concept and why it works.",
+            "relevance": "0 = off-topic; 1 = partially addresses the prompt; 2 = directly answers the exact question asked."
+        }
+    }
+}

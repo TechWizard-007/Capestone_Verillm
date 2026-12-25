@@ -91,3 +91,108 @@ Limitation: More complicated to interpret because reviewer composition becomes a
 
 **Shrinking The Graph Nodes to just 4 Debators and one Judge**
 The Shrunk Debate Flow (4 Nodes in LangGraph)Instead of 9 × 4 = 36+ LLM calls, this uses 3 × 3 + 1 = 10 calls total (and 1 of them is in the cloud):   round_1_generate: llama3.1, mistral:7b, and gemma3:4b each answer the query independently.round_2_peer_review: Simple ring topology (1 critique each = 3 calls, or 2 each = 6 if feeling spicy 🙄):llama3.1 critiques mistral:7bmistral:7b critiques gemma3:4bgemma3:4b critiques llama3.1round_3_revise: Each model reads its own Round 1 answer + the critique it received and submits a tightened, revised answer.final_judge: gemini-3.1-flash-lite receives the query, the 3 initial answers, the critiques, and the 3 revised answers. It scores the winner using your Gk_Overall_Score_Tool rubric (or whichever category rubric you pass in!) and outputs the single verified final reply plus a short comparison breakdown.   
+
+
+### Interesting Judgement:
+file: Capestone_Verillm\notebooks\experiment_outputs\debate_20261226_013000.md
+
+what happened in Verified Jury Verdict:
+
+winner_model: gemma3
+
+verified_answer: Gemma's wrong math (b = 10, t = 110, total = ₹370)
+
+reason: Gemini literally caught itself mid-sentence ("Wait, let's check Gemma 3's arithmetic... Therefore, Llama 3.1 is the correct model for correctness.")
+
+That means reason was completely right, Llama 3.1 actually nailed ₹335 in Round 3, and yet Gemini still crowned gemma3 with a 2.0/2.0!
+
+#### What Might Have been wrong here
+
+In Python/Pydantic JSON generation, LLMs generate fields top-to-bottom in the exact order they appear in Evaluation:
+
+Python
+class Evaluation(TypedDict):
+    winner_model: str       # <-- 1. Generated FIRST (before thinking!)
+    correctness: int        # <-- 2. Scored based on premature winner
+    relevance: int
+    clarity: int
+    completeness: int
+    overall_score: float
+    verified_answer: str    # <-- 6. Copies premature winner's answer
+    reason: str             # <-- 7. FINALLY does the math... too late!
+Because reason is last, Gemini had to commit to winner_model: "gemma3" and correctness: 2 before it actually worked through 2x = 10 => x = 5 in reason. By the time it reached reason and realized "wait, Llama 3.1 is actually right!", winner_model, the scores, and verified_answer were already locked in.
+
+So, this time i'm trying replacing:
+
+class Evaluation(TypedDict):
+    reason: str             # <-- 1. THINK & VERIFY FIRST!
+    winner_model: str       # <-- 2. NOW pick the winner
+    correctness: int
+    relevance: int
+    clarity: int
+    completeness: int
+    overall_score: float
+    verified_answer: str
+
+**Sotored Results after the patch (ofcourse..):**
+notebooks\experiment_outputs\debate_20261226_014300.md
+
+
+### Here's What Gemini has to say for our experiment
+
+qwen3:8b — The Final Boss (Math, Coding & Structured Reasoning): On paper, Qwen3 is the heavyweight in this specific lineup for coding, structured problem-solving, and math. Its only kryptonite in your script is your num_predict=200 cap—if it burns half of its token budget thinking, it could get cut off mid-sentence!
+
+phi4-mini — The Pocket Sniper (Logic, Summaries & Concise Answers): At just 3.8B, it punches way above its size class on crisp rewrites, summaries, and structured extraction. Expect it to be fast, punchy, and surprisingly ruthless during Round 2 peer reviews—though it can still slip on longer multi-step reasoning.
+
+llama3.1:latest — The Reliable All-Rounder (General Knowledge & Debate Defence): It’s already proven it can hold its ground in your courtroom (₹335!). It’s rock-solid on English Q&A, balanced explanations, and not folding under peer pressure—even when its reviewers hallucinate.
+
+gemma3:4b — The Smooth Talker (Writing, Multilingual & Clarity): For natural phrasing, tone, and clarity, Gemma3 4B punches hard for its size and stays super quick on your RTX 4060. It might stumble on sneaky algebra traps like the bat-and-ball puzzle, so watch for it to shine more in General Knowledge and Creative Writing.
+
+mistral:7b — The Wildcard Veteran: It’s the oldest architecture in the ring, so it'll probably lose on pure math traps (RIP negative balls), but it's still dependable on straightforward general knowledge and European-context facts.
+
+My bold overall prediction: qwen3:8b takes the crown on Math & Coding (as long as we give it enough num_predict room to finish speaking), llama3.1 or gemma3 fights for General Knowledge & Clarity, and phi4-mini steals the show as the fastest, sharpest peer reviewer in Round 2.
+
+
+### 5 Court Members Expeiment, each from different BackGround
+MODELS = {
+    "llama3.1": "llama3.1:latest",
+    "mistral": "mistral:7b",
+    "gemma3": "gemma3:4b",
+    "phi4-mini": "phi4-mini",
+    "qwen3": "qwen3:8b",
+}
+
+RING_REVIEWERS = {
+    "llama3.1": "mistral",
+    "mistral": "gemma3",
+    "gemma3": "phi4-mini",
+    "phi4-mini": "qwen3",
+    "qwen3": "llama3.1",
+}
+
+
+### added qwen 2.5 to make it a 6 people courtroom Darama (Literally...)
+NOTEBOOK: Capestone_Verillm\notebooks\experiment_outputs\debate_20261226_032304.md
+
+Look at the sheer comedy of what happened in Round 2 (Peer Critique)— models literally tried to gaslight each other into doing bad math:
+
+qwen2.5 (The Unbothered Legend): Nailed ₹335 in Round 1. Then mistral tried to gaslight it with "actually 2x + 100 = 110 gives x = 55 and the total is ₹685!" qwen2.5 didn't even blink—it just politely repeated ₹335 in Round 3 like it was talking to a toddler.
+
+qwen3 (Awakened & Spicy): Woke up from its /no_think nap, nailed ₹335 in Round 1, got told by gemma3 that the total for 3 bats and 4 balls should be ₹110, and clap-backed in Round 3: "The critique incorrectly states the expected total should be ₹110, which is the total cost of one bat and one ball, not three bats and four balls." Absolute cinema.
+
+phi4-mini (The Comeback King): Nailed ₹335 in Round 1, got told by qwen2.5 (who forgot to stop and check!) that "maybe there are bulk discounts and rounding errors", and actually wrote a disclaimer about bulk discounts in Round 3 while keeping ₹335.
+
+gemma3 (The Trophy Stealer): Completely botched Round 1 (₹370), got roasted by llama3.1 in Round 2, flipped to ₹335 in Round 3, and somehow walked away with the winner_model belt over models that got it right on the first try! (Classic underdog story.)
+
+llama3.1 (The Confused Overachiever): Got ₹335 right in Round 1, got gaslit by phi4-mini into questioning its own sanity in Round 3 ("However, this contradicts the initial statement... Wait, no, ₹105 is correct"), and still landed at ₹335.
+
+mistral (The Solo Clown): Literally the only model to still miss it (₹320) after getting the exact right ball price (₹5) and refusing to update the bat price from ₹100 to ₹105
+
+
+### The Iconic Debate - Trying Deepseek
+D:\AI_Dev\Capestone_Verillm\notebooks\experiment_outputs\debate_20261226_040200.md
+
+
+
+### Current_version (The First Gradio GUI)
+dashboard can handle any text-based domain where a 0–2 score across correctness, relevance, clarity, and completeness.

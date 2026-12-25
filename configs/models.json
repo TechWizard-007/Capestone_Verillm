@@ -1,0 +1,18 @@
+{
+  "models": {
+    "llama3.1": "llama3.1:latest",
+    "mistral": "mistral:7b",
+    "gemma3": "gemma3:4b",
+    "phi4-mini": "phi4-mini:latest",
+    "qwen2.5": "qwen2.5:7b",
+    "qwen3": "qwen3:8b"
+  },
+  "ring_reviewers": {
+    "llama3.1": "phi4-mini",
+    "qwen2.5": "mistral",
+    "gemma3": "llama3.1",
+    "phi4-mini": "qwen2.5",
+    "qwen3": "gemma3",
+    "mistral": "qwen3"
+  }
+}
