@@ -196,3 +196,6 @@ D:\AI_Dev\Capestone_Verillm\notebooks\experiment_outputs\debate_20261226_040200.
 
 ### Current_version (The First Gradio GUI)
 dashboard can handle any text-based domain where a 0–2 score across correctness, relevance, clarity, and completeness.
+
+### Trying Custom Criterian Evaluation Now
+Changed Score -> Loop over with weight in the Tool Instead of Manually calculating the Scoring with each weights individually, (🙄 kinna thought of this earlier, but fine...who cares...)

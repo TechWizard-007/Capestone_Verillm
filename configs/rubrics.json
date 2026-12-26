@@ -31,5 +31,20 @@
             "completeness": "0 = misses the core mechanism or principle; 1 = covers basics but skips key details; 2 = thoroughly explains the concept and why it works.",
             "relevance": "0 = off-topic; 1 = partially addresses the prompt; 2 = directly answers the exact question asked."
         }
+    },
+    "Coding & Debugging": {
+    "description": "Evaluates bug-free code, efficiency, readability, and edge-case handling.",
+    "weights": {
+      "correctness": 0.4,
+      "code_efficiency": 0.3,
+      "edge_cases": 0.2,
+      "readability": 0.1
+    },
+    "criteria": {
+      "correctness": "0 = broken/wrong output; 1 = minor bug; 2 = runs cleanly and solves the task.",
+      "code_efficiency": "0 = brute-force/wasteful; 1 = acceptable; 2 = optimal time/space complexity.",
+      "edge_cases": "0 = ignores edge cases; 1 = handles some; 2 = handles empty/null/boundary inputs.",
+      "readability": "0 = messy; 1 = okay; 2 = clean, idiomatic, well-named."
     }
+  }
 }

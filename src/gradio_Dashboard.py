@@ -37,13 +37,9 @@ DEFAULT_RING: Dict[str, str] = models_cfg["ring_reviewers"]
 class Evaluation(TypedDict):
     reason: str             # Think & verify BEFORE assigning winner/scores
     winner_model: str
-    correctness: int
-    relevance: int
-    clarity: int
-    completeness: int
+    scores: Dict[str, int]  # Dynamic! e.g. {"creativity": 2, "code_efficiency": 1}
     overall_score: float
     verified_answer: str
-
 
 class DebateState(TypedDict):
     query: str
@@ -59,39 +55,29 @@ class DebateState(TypedDict):
 
 def make_score_tool(category: str):
     weights = RUBRICS[category]["weights"]
+    criteria_list = ", ".join(weights.keys())
 
     @tool(
         "calculate_overall_score",
         parse_docstring=True,
         description=(
             f"Calculates the weighted overall score for the {category} rubric. "
-            "Each score (correctness, relevance, clarity, completeness) must be 0, 1, or 2."
+            f"Pass a dictionary `scores` with integer values (0, 1, or 2) for these keys: {criteria_list}."
         ),
     )
-    def calculate_overall_score(
-        correctness: int,
-        relevance: int,
-        clarity: int,
-        completeness: int,
-    ) -> float:
-        """Calculate the weighted overall score.
+    def calculate_overall_score(scores: dict[str, int]) -> float:
+        """Calculate the weighted overall score from arbitrary rubric criteria.
 
         Args:
-            correctness: Score for correctness (0, 1, or 2).
-            relevance: Score for relevance (0, 1, or 2).
-            clarity: Score for clarity (0, 1, or 2).
-            completeness: Score for completeness (0, 1, or 2).
+            scores: Mapping of criterion name to integer score (0, 1, or 2).
 
         Returns:
-            The weighted overall score.
+            The weighted overall score rounded to 3 decimals.
         """
-        return round(
-            correctness * weights["correctness"]
-            + relevance * weights["relevance"]
-            + clarity * weights["clarity"]
-            + completeness * weights["completeness"],
-            3,
-        )
+        total = 0.0
+        for criterion, weight in weights.items():
+            total += scores.get(criterion, 0) * weight
+        return round(total, 3)
 
     return calculate_overall_score
 
@@ -361,12 +347,14 @@ def run_debate(
 
     progress(1.0, desc="Done!")
     ev = state["final_evaluation"]
+    scores_line = " | ".join(
+        f"{k.replace('_', ' ').title()}: `{v}`" for k, v in ev["scores"].items()
+    )
     verdict_md = (
         f"### Winner: `{ev['winner_model']}` (Score: **{ev['overall_score']} / 2.0**)\n"
         f"**Verified Answer:**\n{ev['verified_answer']}\n\n"
         f"**Judge Reasoning:**\n{ev['reason']}\n\n"
-        f"- Correctness: `{ev['correctness']}` | Relevance: `{ev['relevance']}` "
-        f"| Clarity: `{ev['clarity']}` | Completeness: `{ev['completeness']}`"
+        f"- {scores_line}"
     )
 
     md_path, json_path = save_transcript(state)
@@ -426,4 +414,4 @@ with gr.Blocks(title="VeriLLM — Multi-Model Debate Jury") as demo:
     )
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(share=True)
